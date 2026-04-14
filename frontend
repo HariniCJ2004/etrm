@@ -1,40 +1,10 @@
-import { useState, lazy, Suspense } from "react"; 
+import { useState } from "react"; 
 
-import "../styles/layout.css";
-import "../styles/responsive.css";
-import type { SelectionMap } from "../types";
-
-
-const Step1 = lazy(() => import("../screens/Step1Requirements"));
-const Step2 = lazy(() => import("../screens/Step2Analysis"));
-const Step3 = lazy(() => import("../screens/Step3Benchmark"));
-const Step4 = lazy(() => import("../screens/Step4Report"));
  
-export default function App() {
-  const [step, setStep] = useState(0);
-  const [selections, setSelections] = useState<SelectionMap>({});
 
-  const toggle = useCallback((field: string, val: string) => {
-    setSelections(prev => {
-      const current = prev[field] || [];
-      return {
-        ...prev,
-        [field]: current.includes(val)
-          ? current.filter(v => v !== val)
-          : [...current, val],
-      };
-    });
-  }, []);
+type SelectionMap = Record<string, string[]>; 
 
-  return (
-    <Suspense fallback={<div>Loading…</div>}>
-      {step === 0 && <Step1 selections={selections} toggle={toggle} />}
-      {step === 1 && <Step2 />}
-      {step === 2 && <Step3 />}
-      {step === 3 && <Step4 />}
-    </Suspense>
-  );
-}
+ 
 
 const STEPS = ["Requirements Gathering", "Solution Analysis", "Competitor Benchmarking", "Recommendation Report"]; 
 
@@ -710,4 +680,4 @@ export default function App() {
 
   </>; 
 
-} 
+}
